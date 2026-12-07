@@ -1,7 +1,3 @@
--- Example hyprdynamic config
--- Put this in e.g. ~/.config/hypr/conf/hyprdynamic.lua and require("conf.hyprdynamic")
--- from hyprland.lua (instead of conf.dynamicmonitor).
-
 local dm = require("hyprdynamic")
 
 dm.config({
@@ -45,8 +41,8 @@ dm.config({
 				home = { mode = "preferred", position = "auto-left", scale = 1 },
 			},
 			workspaces = {
-				home = { "1-9" },
-				laptop = { 10 },
+				home = { "1-8" },
+				laptop = { "9-10" },
 			},
 			window_rules = {},
 		},
