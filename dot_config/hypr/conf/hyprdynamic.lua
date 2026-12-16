@@ -8,7 +8,7 @@ dm.config({
 		laptop = { name = "eDP-1" },
 		home = { desc = "ViewSonic Corporation VP2458 VKR213640536" },
 		work_left = { desc = "Dell Inc. DELL U2721DE 9Y4T023" },
-		work_right = { desc = "Dell Inc. DELL U2722DE F8BYX13" },
+		work_right = { desc = "Dell Inc. DELL U2719DC F8BYX13" },
 	},
 
 	-- Workspace to focus when Hyprland starts. A setup (or `default`) can
@@ -20,6 +20,7 @@ dm.config({
 	-- { name = "...", enabled = false }. `monitor = "<alias>"` is resolved to the
 	-- real output, and the rule is skipped if that monitor isn't connected.
 	window_rules = {
+		{ name = "match_class_wezinit", match = { class = "wezinit" }, workspace = 1 },
 		{ name = "match_class_org_qute", match = { class = "org.qutebrowser.qutebrowser" }, workspace = 8 },
 		{ name = "match_class_firefox", match = { class = "firefox" }, workspace = 7 },
 		{ name = "match_class_vivaldi", match = { class = "(vivaldi-.*)" }, workspace = 9 },
@@ -55,8 +56,8 @@ dm.config({
 				work_right = { mode = "preferred", position = "auto-right", scale = 1 },
 			},
 			workspaces = {
-				dell_left = "1-6",
-				dell_right = { "7-9" },
+				work_left = "1-6",
+				work_right = { "7-9" },
 				laptop = { 10 },
 			},
 		},
@@ -74,16 +75,16 @@ dm.config({
 	},
 
 	options = {
-		notify = false,
+		notify = true,
 		-- events = { "monitor.added", "monitor.removed", "config.reloaded", "hyprland.start" },
-		-- move_existing = true,
+		move_existing = true,
 		-- default_rule = true,
 		-- debounce_ms = 300,
 		-- notify = true,
 		-- log = false,
 		-- log_file = "~/.cache/hyprdynamic.log", -- also log to a file that survives reboots
 		-- log_file_max_kb = 1024, -- rotate to <log_file>.1 past this size
-		-- move_windows = true, -- on setup change, move open windows to their rule's workspace/monitor
+		move_windows = true, -- on setup change, move open windows to their rule's workspace/monitor
 		-- match_mode = "full", -- "full" or "partial" regex matching when moving windows
 		-- settle_ms = 100, -- wait after moving workspaces before fixing what each monitor shows
 		-- focus_settle_ms = 500, -- focus change counts only if no hotplug follows within this time
