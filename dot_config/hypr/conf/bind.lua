@@ -1,84 +1,86 @@
 local mainMod = "SUPER"
 local altMod = "ALT"
 local shiftMod = "SHIFT"
+
+local bind_keys = require("conf.helpers.bind_keys")
+
 -- Example binds, see https://wiki.hyprland.org/Configuring/Binds/ for more
 
-hl.bind(mainMod .. " + " .. "T", hl.dsp.exec_cmd("wezterm"))
+bind_keys(hl.dsp.exec_cmd("wezterm"), mainMod, "T")
 
---bind = $mainMod, T, exec, rio
---bind = $mainMod, T, exec, foot
---bind = $mainMod, Q, exec, kitty
-hl.bind(mainMod .. " + " .. "C", hl.dsp.window.close())
-hl.bind(mainMod .. " + " .. "M", hl.dsp.exit())
+bind_keys(hl.dsp.window.close(), mainMod, "C")
+bind_keys(hl.dsp.exit(), mainMod, "M")
+
 --bind = $mainMod, V, togglefloating
--- hl.bind(mainMod .. " + " .. "r", hl.dsp.exec_cmd("fuzzel --show drun"))
+-- bind_keys(hl.dsp.exec_cmd("fuzzel --show drun"), mainMod, "r")
+--
 local ipc = "noctalia msg"
-hl.bind(mainMod .. "+Space", hl.dsp.exec_cmd(ipc .. " panel-toggle launcher"))
-hl.bind(mainMod .. "+r", hl.dsp.exec_cmd(ipc .. " panel-toggle launcher"))
--- hl.bind(mainMod .. "+S", hl.dsp.exec_cmd(ipc .. " panel-toggle control-center"))
-hl.bind(mainMod .. "+comma", hl.dsp.exec_cmd(ipc .. " settings-toggle"))
-hl.bind(mainMod .. "+Q", hl.dsp.exec_cmd(ipc .. " panel-toggle session"))
+bind_keys(hl.dsp.exec_cmd(ipc .. " panel-toggle launcher"), mainMod, "Space")
+bind_keys(hl.dsp.exec_cmd(ipc .. " panel-toggle launcher"), mainMod, "r")
+-- bind_keys(hl.dsp.exec_cmd(ipc .. " panel-toggle control-center"), mainMod, "S")
+bind_keys(hl.dsp.exec_cmd(ipc .. " settings-toggle"), mainMod, "comma")
+bind_keys(hl.dsp.exec_cmd(ipc .. " panel-toggle session"), mainMod, "Q")
+-- bind_keys(hl.dsp.exec_cmd("qs -c noctalia-shell ipc call launcher toggle"), mainMod, "r")
 
--- hl.bind(mainMod .. " + " .. "r", hl.dsp.exec_cmd("qs -c noctalia-shell ipc call launcher toggle"))
-hl.bind(mainMod .. " + " .. "l", hl.dsp.exec_cmd("~/.config/hypr/scripts/lockscreen.sh"))
-hl.bind(
-	mainMod .. " + " .. "v",
-	hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | cliphist decode | wl-copy  && wtype -M ctrl -M shift v")
+bind_keys(hl.dsp.exec_cmd("~/.config/hypr/scripts/lockscreen.sh"), mainMod, shiftMod, "l")
+bind_keys(
+	hl.dsp.exec_cmd("cliphist list | fuzzel --dmenu | cliphist decode | wl-copy  && wtype -M ctrl -M shift v"),
+	mainMod,
+	"v"
 )
--- hl.bind(
--- 	"Control_L&Shift_L" .. " + " .. "v",
--- 	hl.dsp.exec_cmd("cliphist list| head -n 1| cliphist decode| wl-copy && wtype -M ctrl -M shift v")
--- )
-hl.bind(mainMod .. " + " .. "h", hl.dsp.exec_cmd("hdrop -p top -g 20 -- foot --app-id hdrop"))
+-- disabled since win+h is repurposed
+--bind_keys(hl.dsp.exec_cmd("hdrop -p top -g 20 -- foot --app-id hdrop"), mainMod, "h")
 
---# Screenshot a window
---bind = $mainMod, PRINT, exec, hyprshot -m window
---# Screenshot a monitor
---bind = , PRINT, exec, hyprshot -m output
+-- Screenshot a window
+bind_keys(hl.dsp.exec_cmd("hyprshot -m window"), mainMod, shiftMod, "PRINT")
+
 -- Screenshot a region
-hl.bind(mainMod .. " + " .. altMod .. " + " .. "p", hl.dsp.exec_cmd("hyprshot -m region"))
+bind_keys(hl.dsp.exec_cmd("hyprshot -m region"), "PRINT")
+bind_keys(hl.dsp.exec_cmd("hyprshot -m region"), mainMod, altMod, "p")
+
 -- Move focus with mainMod + arrow keys
---bind = $mainMod, left, movefocus, l
---bind = $mainMod, right, movefocus, r
+bind_keys(hl.dsp.window.cycle_next(), mainMod, "up")
+bind_keys(hl.dsp.window.cycle_next({ next = false }), mainMod, "down")
+bind_keys(hl.dsp.focus({ workspace = "m-1" }), mainMod, "left")
+bind_keys(hl.dsp.focus({ workspace = "m+1" }), mainMod, "right")
 
-hl.bind(mainMod .. " + " .. "up", hl.dsp.window.cycle_next())
-hl.bind(mainMod .. " + " .. "down", hl.dsp.window.cycle_next({ next = false }))
-hl.bind(mainMod .. " + " .. "left", hl.dsp.focus({ workspace = "m-1" }))
-hl.bind(mainMod .. " + " .. "right", hl.dsp.focus({ workspace = "m+1" }))
+-- Move focus with mainMod + hjkl keys
+bind_keys(hl.dsp.window.cycle_next(), mainMod, "k")
+bind_keys(hl.dsp.window.cycle_next({ next = false }), mainMod, "j")
+bind_keys(hl.dsp.focus({ workspace = "m-1" }), mainMod, "h")
+bind_keys(hl.dsp.focus({ workspace = "m+1" }), mainMod, "l")
 
--- focus switch
-for i, v in ipairs({ "left", "right", "up", "down" }) do
-	hl.bind(mainMod .. " + " .. altMod .. " + " .. v, hl.dsp.focus({ direction = v }))
+-- focus switch, bind SUPER, alt to hjkl and arrows
+local vim_keys = { left = "h", down = "j", up = "k", right = "l" }
+for dir, vim_key in pairs(vim_keys) do
+    bind_keys(hl.dsp.focus({ direction = dir }), mainMod, altMod, dir)
+    bind_keys(hl.dsp.focus({ direction = dir }), mainMod, altMod, vim_key)
 end
 
 for i = 1, 10 do
 	local key = i % 10 -- 10 maps to key 0
 	-- Switch workspaces with mainMod + [0-9]
-	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+	bind_keys(hl.dsp.focus({ workspace = i }), mainMod, key)
 	-- Move active window to a workspace with mainMod + SHIFT + [0-9]
-	hl.bind(mainMod .. " + " .. shiftMod .. " + " .. key, hl.dsp.window.move({ workspace = i }))
+	bind_keys(hl.dsp.window.move({ workspace = i }), mainMod, shiftMod, key)
 end
 
 -- Move active window to another workspace
-hl.bind(mainMod .. " + " .. shiftMod .. " + " .. "left", hl.dsp.window.move({ workspace = "e-1" }))
-hl.bind(mainMod .. " + " .. shiftMod .. " + " .. "right", hl.dsp.window.move({ workspace = "e+1" }))
+bind_keys(hl.dsp.window.move({ workspace = "e-1" }), mainMod, shiftMod, "left")
+bind_keys(hl.dsp.window.move({ workspace = "e+1" }), mainMod, shiftMod, "right")
 
 -- Move active workspace to monitor
-hl.bind(mainMod .. " + " .. altMod .. " + " .. shiftMod .. " + " .. "left", hl.dsp.workspace.move({ monitor = "-1" }))
-hl.bind(mainMod .. " + " .. altMod .. " + " .. shiftMod .. " + " .. "right", hl.dsp.workspace.move({ monitor = "+1" }))
+bind_keys(hl.dsp.workspace.move({ monitor = "-1" }), mainMod, altMod, shiftMod, "left")
+bind_keys(hl.dsp.workspace.move({ monitor = "+1" }), mainMod, altMod, shiftMod, "right")
 
 -- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + " .. "S", hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + " .. shiftMod .. " + " .. "S", hl.dsp.window.move({ workspace = "special:magic" }))
+bind_keys(hl.dsp.workspace.toggle_special("magic"), mainMod, "S")
+bind_keys(hl.dsp.window.move({ workspace = "special:magic" }), mainMod, shiftMod, "S")
 
 -- Scroll through existing workspaces with mainMod + scroll
-hl.bind(mainMod .. " + " .. "mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + " .. "mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+bind_keys(hl.dsp.focus({ workspace = "e+1" }), mainMod, "mouse_down")
+bind_keys(hl.dsp.focus({ workspace = "e-1" }), mainMod, "mouse_up")
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
-hl.bind(mainMod .. " + " .. "mouse:272", hl.dsp.window.drag(), { mouse = true })
-hl.bind(mainMod .. " + " .. "mouse:273", hl.dsp.window.resize(), { mouse = true })
-
--- Hyprshot Screenshots
-hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
-hl.bind(mainMod .. " + " .. shiftMod .. " + " .. "PRINT", hl.dsp.exec_cmd("hyprshot -m window"))
+bind_keys(hl.dsp.window.drag(), mainMod, "mouse:272", { mouse = true })
+bind_keys(hl.dsp.window.resize(), mainMod, "mouse:273", { mouse = true })
