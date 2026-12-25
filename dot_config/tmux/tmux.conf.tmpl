@@ -99,10 +99,14 @@ unbind-key -T copy-mode-vi Space
 set-option -g @yank_selection "primary"
 
 # switch between windows with alt+left/right and pane with alt+up/down
-bind-key -n M-Right next
-bind-key -n M-Left prev
-bind-key -n M-Up select-pane -t :.+
-bind-key -n M-Down select-pane -t :.-
+bind-key -n M-l next
+bind-key -n M-h prev
+bind-key -n M-k select-pane -t :.+
+bind-key -n M-j select-pane -t :.-
+#bind-key -n M-Right next
+#bind-key -n M-Left prev
+#bind-key -n M-Up select-pane -t :.+
+#bind-key -n M-Down select-pane -t :.-
 
 set-environment -g TMUX_PLUGIN_MANAGER_PATH '~/.local/share/tmux/plugins'
 
